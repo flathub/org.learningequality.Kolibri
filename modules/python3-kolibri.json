@@ -3,27 +3,17 @@
     "buildsystem": "simple",
     "build-commands": [
         "pip3 install --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} kolibri",
-        "patch -d ${KOLIBRI_MODULE_PATH}/dist/ifcfg -p3 < dist_ifcfg/0001-Remove-needless-ifcfg-warning.patch"
+        "patch -d ${KOLIBRI_MODULE_PATH}/dist/ifcfg -p3 < 0001-Remove-needless-ifcfg-warning.patch"
     ],
     "sources": [
         {
             "type": "file",
-            "url": "https://files.pythonhosted.org/packages/b9/16/636a46ecf7c157120534031f1bbf3351ab16af16e32ecb3ab93f90c6ceff/kolibri-0.17.5-py2.py3-none-any.whl",
-            "sha256": "c167d955033a4a31658b7655260921dc1015cafe4f32e787de238519d56aacd1",
-            "x-checker-data": {
-                "type": "pypi",
-                "name": "kolibri",
-                "packagetype": "bdist_wheel",
-                "versions": {
-                    ">=": "0.17.0",
-                    "<": "0.18.0"
-                },
-                "stable-only": true
-            }
+            "url": "https://github.com/learningequality/kolibri/releases/download/v0.20.0-beta0/kolibri-0.20.0b0-py3-none-any.whl",
+            "sha256": "43c3eda8126384412c1c76e7ba6356054920b58d51d45eea3a11aee76e7f2478"
         },
         {
-            "type": "dir",
-            "path": "python3-kolibri-patches"
+            "type": "file",
+            "path": "python3-kolibri-patches/dist_ifcfg/0001-Remove-needless-ifcfg-warning.patch"
         }
     ]
 }
